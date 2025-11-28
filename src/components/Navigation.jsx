@@ -1,12 +1,16 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Menu, X, Moon, Sun } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 import Logo from './Logo';
+import LanguageSwitcher from './LanguageSwitcher';
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { isDark, toggleTheme } = useTheme();
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,11 +21,11 @@ const Navigation = () => {
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Credentials', href: '#credentials' },
-    { name: 'Contact', href: '#contact' },
+    { name: t('nav.home'), href: '#home' },
+    { name: t('nav.about'), href: '#about' },
+    { name: t('nav.services'), href: '#services' },
+    { name: t('nav.credentials'), href: '#credentials' },
+    { name: t('nav.contact'), href: '#contact' },
   ];
 
   return (
@@ -56,21 +60,28 @@ const Navigation = () => {
               </a>
             ))}
             
+            {/* Language Switcher */}
+            <LanguageSwitcher />
+            
             {/* Theme Toggle */}
-            <button
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               onClick={toggleTheme}
               className="neu-button p-3 ml-1"
               aria-label="Toggle theme"
             >
               {isDark ? <Sun size={18} style={{ color: 'var(--color-accent-gold)' }} /> : <Moon size={18} style={{ color: 'var(--color-accent-primary)' }} />}
-            </button>
+            </motion.button>
             
-            <a
+            <motion.a
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               href="#contact"
               className="neu-button neu-button-primary px-6 py-2.5 text-sm font-medium ml-2"
             >
-              Book Consultation
-            </a>
+              {t('nav.bookConsultation')}
+            </motion.a>
           </div>
 
           {/* Mobile Menu Button - Now shows earlier (xl breakpoint) */}
@@ -119,7 +130,7 @@ const Navigation = () => {
                 className="neu-button neu-button-primary px-6 py-3 text-sm font-medium text-center mt-2"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Book Consultation
+                {t('nav.bookConsultation')}
               </a>
             </div>
           </div>

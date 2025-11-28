@@ -1,47 +1,49 @@
 import { Brain, Microscope, Activity, Zap, Shield, Stethoscope } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useLanguage } from '../context/LanguageContext';
 
 const Services = () => {
   const [headerRef, headerVisible] = useScrollReveal();
   const [gridRef, gridVisible] = useScrollReveal();
   const [ctaRef, ctaVisible] = useScrollReveal();
+  const { t } = useLanguage();
 
   const services = [
     {
       icon: Brain,
-      title: 'Brain Tumor Surgery',
-      description: 'Advanced removal of benign and malignant brain tumors using state-of-the-art microsurgical techniques and intraoperative imaging.',
-      features: ['Minimally Invasive', 'Image-Guided', 'Awake Craniotomy'],
+      titleKey: 'services.service1.title',
+      descriptionKey: 'services.service1.description',
+      featuresKeys: ['services.service1.feature1', 'services.service1.feature2', 'services.service1.feature3'],
     },
     {
       icon: Activity,
-      title: 'Cerebrovascular Surgery',
-      description: 'Treatment of aneurysms, arteriovenous malformations, and stroke through both open and endovascular approaches.',
-      features: ['Aneurysm Repair', 'AVM Treatment', 'Carotid Surgery'],
+      titleKey: 'services.service2.title',
+      descriptionKey: 'services.service2.description',
+      featuresKeys: ['services.service2.feature1', 'services.service2.feature2', 'services.service2.feature3'],
     },
     {
       icon: Microscope,
-      title: 'Skull Base Surgery',
-      description: 'Complex procedures for tumors and conditions at the base of the skull, preserving critical neural structures.',
-      features: ['Acoustic Neuroma', 'Pituitary Tumors', 'Meningiomas'],
+      titleKey: 'services.service3.title',
+      descriptionKey: 'services.service3.description',
+      featuresKeys: ['services.service3.feature1', 'services.service3.feature2', 'services.service3.feature3'],
     },
     {
       icon: Zap,
-      title: 'Functional Neurosurgery',
-      description: 'Surgical treatment for movement disorders, epilepsy, and chronic pain conditions.',
-      features: ['Deep Brain Stimulation', 'Epilepsy Surgery', 'Pain Management'],
+      titleKey: 'services.service4.title',
+      descriptionKey: 'services.service4.description',
+      featuresKeys: ['services.service4.feature1', 'services.service4.feature2', 'services.service4.feature3'],
     },
     {
       icon: Shield,
-      title: 'Trauma & Emergency',
-      description: 'Rapid response to traumatic brain injuries and emergency neurosurgical conditions.',
-      features: ['24/7 Availability', 'Rapid Assessment', 'Critical Care'],
+      titleKey: 'services.service5.title',
+      descriptionKey: 'services.service5.description',
+      featuresKeys: ['services.service5.feature1', 'services.service5.feature2', 'services.service5.feature3'],
     },
     {
       icon: Stethoscope,
-      title: 'Second Opinions',
-      description: 'Comprehensive review of complex cases with detailed treatment recommendations.',
-      features: ['Case Review', 'Treatment Planning', 'Virtual Consults'],
+      titleKey: 'services.service6.title',
+      descriptionKey: 'services.service6.description',
+      featuresKeys: ['services.service6.feature1', 'services.service6.feature2', 'services.service6.feature3'],
     },
   ];
 
@@ -49,38 +51,37 @@ const Services = () => {
     <section id="services" className="py-24" style={{ backgroundColor: 'var(--color-neu-surface)' }}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
-        <div 
+        <div
           ref={headerRef}
           className={`text-center mb-16 transition-all duration-700 ${headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
         >
           <div className="neu-flat inline-block px-4 py-2 mb-4">
             <span className="text-sm font-medium uppercase tracking-wider" style={{ color: 'var(--color-accent-primary)' }}>
-              Specialized Services
+              {t('services.badge')}
             </span>
           </div>
           <h2
             className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
-            style={{ 
+            style={{
               fontFamily: "'Playfair Display', Georgia, serif",
               color: 'var(--color-text-primary)'
             }}
           >
-            Advanced <span className="text-gradient">Neurosurgical</span> Care
+            {t('services.title')} <span className="text-gradient">{t('services.titleHighlight')}</span> {t('services.title2')}
           </h2>
           <p className="max-w-3xl mx-auto text-lg" style={{ color: 'var(--color-text-secondary)' }}>
-            Offering a comprehensive range of neurosurgical procedures with a focus on 
-            minimally invasive techniques and optimal patient outcomes.
+            {t('services.subtitle')}
           </p>
         </div>
 
         {/* Services Grid */}
-        <div 
+        <div
           ref={gridRef}
           className={`grid md:grid-cols-2 lg:grid-cols-3 gap-8 transition-all duration-700 ${gridVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
         >
           {services.map((service, index) => (
             <div
-              key={service.title}
+              key={service.titleKey}
               className="neu-raised p-8 group hover:scale-[1.02] transition-all duration-300"
               style={{
                 transitionDelay: gridVisible ? `${index * 100}ms` : '0ms',
@@ -102,21 +103,21 @@ const Services = () => {
                 className="text-xl font-semibold mb-3"
                 style={{ color: 'var(--color-text-primary)' }}
               >
-                {service.title}
+                {t(service.titleKey)}
               </h3>
               <p className="mb-5 text-sm leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
-                {service.description}
+                {t(service.descriptionKey)}
               </p>
 
               {/* Features */}
               <div className="flex flex-wrap gap-2">
-                {service.features.map((feature) => (
+                {service.featuresKeys.map((featureKey) => (
                   <span
-                    key={feature}
+                    key={featureKey}
                     className="neu-inset px-3 py-1 text-xs font-medium"
                     style={{ color: 'var(--color-accent-primary)' }}
                   >
-                    {feature}
+                    {t(featureKey)}
                   </span>
                 ))}
               </div>
@@ -125,28 +126,28 @@ const Services = () => {
         </div>
 
         {/* CTA */}
-        <div 
+        <div
           ref={ctaRef}
           className={`text-center mt-16 transition-all duration-700 ${ctaVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
         >
           <div className="neu-raised inline-block p-8 md:p-10">
             <h3
               className="text-xl md:text-2xl font-semibold mb-4"
-              style={{ 
+              style={{
                 fontFamily: "'Playfair Display', Georgia, serif",
                 color: 'var(--color-text-primary)'
               }}
             >
-              Need a Consultation?
+              {t('services.ctaTitle')}
             </h3>
             <p className="mb-6" style={{ color: 'var(--color-text-secondary)' }}>
-              Schedule a comprehensive evaluation with Dr. Health to discuss your treatment options.
+              {t('services.ctaSubtitle')}
             </p>
             <a
               href="#contact"
               className="neu-button neu-button-primary px-8 py-4 text-base font-medium"
             >
-              Request Appointment
+              {t('services.ctaButton')}
             </a>
           </div>
         </div>

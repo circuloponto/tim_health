@@ -1,21 +1,23 @@
 import { Linkedin, Twitter, Mail } from 'lucide-react';
 import Logo from './Logo';
+import { useLanguage } from '../context/LanguageContext';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const { t } = useLanguage();
 
   const quickLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Services', href: '#services' },
-    { name: 'Credentials', href: '#credentials' },
-    { name: 'Contact', href: '#contact' },
+    { nameKey: 'nav.about', href: '#about' },
+    { nameKey: 'nav.services', href: '#services' },
+    { nameKey: 'nav.credentials', href: '#credentials' },
+    { nameKey: 'nav.contact', href: '#contact' },
   ];
 
-  const services = [
-    'Brain Tumor Surgery',
-    'Cerebrovascular Surgery',
-    'Skull Base Surgery',
-    'Functional Neurosurgery',
+  const servicesKeys = [
+    'footer.service1',
+    'footer.service2',
+    'footer.service3',
+    'footer.service4',
   ];
 
   return (
@@ -26,8 +28,7 @@ const Footer = () => {
           <div className="lg:col-span-1">
             <Logo size={36} className="mb-4" />
             <p className="text-sm mt-4 leading-relaxed" style={{ color: 'var(--color-text-secondary)' }}>
-              Providing world-class neurosurgical care in the heart of Manhattan. 
-              Excellence in brain surgery with compassionate patient care.
+              {t('footer.description')}
             </p>
             <div className="flex gap-3 mt-6">
               <a
@@ -57,17 +58,17 @@ const Footer = () => {
           {/* Quick Links */}
           <div>
             <h4 className="font-semibold mb-4" style={{ color: 'var(--color-text-primary)' }}>
-              Quick Links
+              {t('footer.quickLinks')}
             </h4>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
-                <li key={link.name}>
+                <li key={link.nameKey}>
                   <a
                     href={link.href}
                     className="text-sm transition-colors hover:opacity-70"
                     style={{ color: 'var(--color-text-secondary)' }}
                   >
-                    {link.name}
+                    {t(link.nameKey)}
                   </a>
                 </li>
               ))}
@@ -77,13 +78,13 @@ const Footer = () => {
           {/* Services */}
           <div>
             <h4 className="font-semibold mb-4" style={{ color: 'var(--color-text-primary)' }}>
-              Services
+              {t('footer.services')}
             </h4>
             <ul className="space-y-3">
-              {services.map((service) => (
-                <li key={service}>
+              {servicesKeys.map((serviceKey) => (
+                <li key={serviceKey}>
                   <span className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>
-                    {service}
+                    {t(serviceKey)}
                   </span>
                 </li>
               ))}
@@ -93,7 +94,7 @@ const Footer = () => {
           {/* Contact */}
           <div>
             <h4 className="font-semibold mb-4" style={{ color: 'var(--color-text-primary)' }}>
-              Contact
+              {t('footer.contact')}
             </h4>
             <div className="space-y-3 text-sm" style={{ color: 'var(--color-text-secondary)' }}>
               <p>635 Madison Avenue, Suite 1400</p>
@@ -107,17 +108,17 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="neu-raised p-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm" style={{ color: 'var(--color-text-muted)' }}>
-            © {currentYear} Dr. Tim Health, MD. All rights reserved.
+            © {currentYear} {t('footer.copyright')}
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-sm transition-colors hover:opacity-70" style={{ color: 'var(--color-text-muted)' }}>
-              Privacy Policy
+              {t('footer.privacy')}
             </a>
             <a href="#" className="text-sm transition-colors hover:opacity-70" style={{ color: 'var(--color-text-muted)' }}>
-              Terms of Service
+              {t('footer.terms')}
             </a>
             <a href="#" className="text-sm transition-colors hover:opacity-70" style={{ color: 'var(--color-text-muted)' }}>
-              HIPAA Compliance
+              {t('footer.hipaa')}
             </a>
           </div>
         </div>

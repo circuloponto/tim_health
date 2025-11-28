@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useLanguage } from '../context/LanguageContext';
 
 const Contact = () => {
   const [headerRef, headerVisible] = useScrollReveal();
   const [formRef, formVisible] = useScrollReveal();
   const [infoRef, infoVisible] = useScrollReveal();
+  const { t } = useLanguage();
 
   const [formData, setFormData] = useState({
     name: '',
@@ -30,27 +32,27 @@ const Contact = () => {
   const contactInfo = [
     {
       icon: MapPin,
-      title: 'Office Location',
-      primary: '635 Madison Avenue, Suite 1400',
-      secondary: 'New York, NY 10022',
+      titleKey: 'contact.infoLocation',
+      primaryKey: 'contact.locationPrimary',
+      secondaryKey: 'contact.locationSecondary',
     },
     {
       icon: Phone,
-      title: 'Phone',
-      primary: '(212) 555-0123',
-      secondary: 'Emergency: (212) 555-0199',
+      titleKey: 'contact.infoPhone',
+      primaryKey: 'contact.phonePrimary',
+      secondaryKey: 'contact.phoneSecondary',
     },
     {
       icon: Mail,
-      title: 'Email',
-      primary: 'appointments@drtimhealth.com',
-      secondary: 'info@drtimhealth.com',
+      titleKey: 'contact.infoEmail',
+      primaryKey: 'contact.emailPrimary',
+      secondaryKey: 'contact.emailSecondary',
     },
     {
       icon: Clock,
-      title: 'Office Hours',
-      primary: 'Monday - Friday: 9AM - 5PM',
-      secondary: 'Saturday: By Appointment',
+      titleKey: 'contact.infoHours',
+      primaryKey: 'contact.hoursPrimary',
+      secondaryKey: 'contact.hoursSecondary',
     },
   ];
 
@@ -58,33 +60,32 @@ const Contact = () => {
     <section id="contact" className="py-24" style={{ backgroundColor: 'var(--color-neu-surface)' }}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
-        <div 
+        <div
           ref={headerRef}
           className={`text-center mb-16 transition-all duration-700 ${headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
         >
           <div className="neu-flat inline-block px-4 py-2 mb-4">
             <span className="text-sm font-medium uppercase tracking-wider" style={{ color: 'var(--color-accent-primary)' }}>
-              Get In Touch
+              {t('contact.badge')}
             </span>
           </div>
           <h2
             className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
-            style={{ 
+            style={{
               fontFamily: "'Playfair Display', Georgia, serif",
               color: 'var(--color-text-primary)'
             }}
           >
-            Schedule Your <span className="text-gradient">Consultation</span>
+            {t('contact.title')} <span className="text-gradient">{t('contact.titleHighlight')}</span>
           </h2>
           <p className="max-w-3xl mx-auto text-lg" style={{ color: 'var(--color-text-secondary)' }}>
-            Take the first step towards expert neurosurgical care. Our team is ready to assist 
-            you with scheduling and any questions you may have.
+            {t('contact.subtitle')}
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Form */}
-          <div 
+          <div
             ref={formRef}
             className={`neu-raised p-8 md:p-10 transition-all duration-700 ${formVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}
           >
@@ -92,17 +93,17 @@ const Contact = () => {
               className="text-xl font-semibold mb-6"
               style={{ color: 'var(--color-text-primary)' }}
             >
-              Request an Appointment
+              {t('contact.formTitle')}
             </h3>
 
             {isSubmitted ? (
               <div className="neu-inset p-8 text-center">
                 <CheckCircle size={48} className="mx-auto mb-4" style={{ color: 'var(--color-accent-primary)' }} />
                 <h4 className="text-lg font-semibold mb-2" style={{ color: 'var(--color-text-primary)' }}>
-                  Request Received
+                  {t('contact.successTitle')}
                 </h4>
                 <p style={{ color: 'var(--color-text-secondary)' }}>
-                  We'll contact you within 24 hours to confirm your appointment.
+                  {t('contact.successMessage')}
                 </p>
               </div>
             ) : (
@@ -110,7 +111,7 @@ const Contact = () => {
                 <div className="grid md:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-sm font-medium mb-2" style={{ color: 'var(--color-text-secondary)' }}>
-                      Full Name *
+                      {t('contact.labelName')}
                     </label>
                     <input
                       type="text"
@@ -120,12 +121,12 @@ const Contact = () => {
                       required
                       className="w-full neu-inset px-4 py-3 text-sm outline-none"
                       style={{ color: 'var(--color-text-primary)', backgroundColor: 'transparent' }}
-                      placeholder="John Smith"
+                      placeholder={t('contact.placeholderName')}
                     />
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-2" style={{ color: 'var(--color-text-secondary)' }}>
-                      Email Address *
+                      {t('contact.labelEmail')}
                     </label>
                     <input
                       type="email"
@@ -135,7 +136,7 @@ const Contact = () => {
                       required
                       className="w-full neu-inset px-4 py-3 text-sm outline-none"
                       style={{ color: 'var(--color-text-primary)', backgroundColor: 'transparent' }}
-                      placeholder="john@example.com"
+                      placeholder={t('contact.placeholderEmail')}
                     />
                   </div>
                 </div>
@@ -143,7 +144,7 @@ const Contact = () => {
                 <div className="grid md:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-sm font-medium mb-2" style={{ color: 'var(--color-text-secondary)' }}>
-                      Phone Number
+                      {t('contact.labelPhone')}
                     </label>
                     <input
                       type="tel"
@@ -152,12 +153,12 @@ const Contact = () => {
                       onChange={handleChange}
                       className="w-full neu-inset px-4 py-3 text-sm outline-none"
                       style={{ color: 'var(--color-text-primary)', backgroundColor: 'transparent' }}
-                      placeholder="(212) 555-0000"
+                      placeholder={t('contact.placeholderPhone')}
                     />
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-2" style={{ color: 'var(--color-text-secondary)' }}>
-                      Reason for Visit
+                      {t('contact.labelReason')}
                     </label>
                     <select
                       name="reason"
@@ -166,19 +167,19 @@ const Contact = () => {
                       className="w-full neu-inset px-4 py-3 text-sm outline-none cursor-pointer"
                       style={{ color: 'var(--color-text-primary)', backgroundColor: 'var(--color-neu-bg)' }}
                     >
-                      <option value="">Select a reason</option>
-                      <option value="consultation">Initial Consultation</option>
-                      <option value="second-opinion">Second Opinion</option>
-                      <option value="follow-up">Follow-up Visit</option>
-                      <option value="surgery">Surgery Discussion</option>
-                      <option value="other">Other</option>
+                      <option value="">{t('contact.selectReason')}</option>
+                      <option value="consultation">{t('contact.reasonConsultation')}</option>
+                      <option value="second-opinion">{t('contact.reasonSecondOpinion')}</option>
+                      <option value="follow-up">{t('contact.reasonFollowUp')}</option>
+                      <option value="surgery">{t('contact.reasonSurgery')}</option>
+                      <option value="other">{t('contact.reasonOther')}</option>
                     </select>
                   </div>
                 </div>
 
                 <div>
                   <label className="block text-sm font-medium mb-2" style={{ color: 'var(--color-text-secondary)' }}>
-                    Additional Information
+                    {t('contact.labelMessage')}
                   </label>
                   <textarea
                     name="message"
@@ -187,34 +188,33 @@ const Contact = () => {
                     rows={4}
                     className="w-full neu-inset px-4 py-3 text-sm outline-none resize-none"
                     style={{ color: 'var(--color-text-primary)', backgroundColor: 'transparent' }}
-                    placeholder="Please describe your condition or any relevant medical history..."
+                    placeholder={t('contact.placeholderMessage')}
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full neu-button neu-button-primary py-4 text-base font-medium flex items-center justify-center gap-2"
+                  className="neu-button neu-button-primary w-full px-6 py-3 text-base font-medium inline-flex items-center justify-center gap-2"
                 >
                   <Send size={18} />
-                  Submit Request
+                  {t('contact.submitButton')}
                 </button>
 
                 <p className="text-xs text-center" style={{ color: 'var(--color-text-muted)' }}>
-                  By submitting this form, you agree to our privacy policy. 
-                  Your information is secure and will never be shared.
+                  {t('contact.privacyText')}
                 </p>
               </form>
             )}
           </div>
 
           {/* Contact Information */}
-          <div 
+          <div
             ref={infoRef}
             className={`space-y-6 transition-all duration-700 ${infoVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}
           >
             {contactInfo.map((info, index) => (
-              <div 
-                key={info.title} 
+              <div
+                key={info.titleKey}
                 className="neu-raised p-6 flex items-start gap-5 transition-all duration-500"
                 style={{ transitionDelay: infoVisible ? `${index * 100}ms` : '0ms' }}
               >
@@ -229,13 +229,13 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="font-semibold mb-1" style={{ color: 'var(--color-text-primary)' }}>
-                    {info.title}
+                    {t(info.titleKey)}
                   </h4>
                   <p className="text-sm" style={{ color: 'var(--color-text-secondary)' }}>
-                    {info.primary}
+                    {t(info.primaryKey)}
                   </p>
                   <p className="text-sm" style={{ color: 'var(--color-text-muted)' }}>
-                    {info.secondary}
+                    {t(info.secondaryKey)}
                   </p>
                 </div>
               </div>
@@ -254,7 +254,7 @@ const Contact = () => {
                 />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="neu-raised px-4 py-2 text-sm font-medium" style={{ color: 'var(--color-accent-primary)' }}>
-                    635 Madison Avenue, NYC
+                    {t('contact.locationPrimary').split(',')[0]}
                   </div>
                 </div>
               </div>

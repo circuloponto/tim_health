@@ -1,88 +1,90 @@
 import { Award, BookOpen, Building2, GraduationCap } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import { useLanguage } from '../context/LanguageContext';
 
 const Credentials = () => {
   const [headerRef, headerVisible] = useScrollReveal();
   const [contentRef, contentVisible] = useScrollReveal();
   const [pubRef, pubVisible] = useScrollReveal();
+  const { t } = useLanguage();
 
   const education = [
     {
-      degree: 'Doctor of Medicine (M.D.)',
-      institution: 'Harvard Medical School',
-      year: '1999',
-      honors: 'Magna Cum Laude',
+      degree: t('credentials.education1.degree'),
+      institution: t('credentials.education1.institution'),
+      year: t('credentials.education1.year'),
+      honors: t('credentials.education1.honors'),
     },
     {
-      degree: 'Neurosurgery Residency',
-      institution: 'Johns Hopkins Hospital',
-      year: '2005',
-      honors: 'Chief Resident',
+      degree: t('credentials.education2.degree'),
+      institution: t('credentials.education2.institution'),
+      year: t('credentials.education2.year'),
+      honors: t('credentials.education2.honors'),
     },
     {
-      degree: 'Complex Cranial Surgery Fellowship',
-      institution: 'Mayo Clinic',
-      year: '2007',
-      honors: 'Research Excellence Award',
+      degree: t('credentials.education3.degree'),
+      institution: t('credentials.education3.institution'),
+      year: t('credentials.education3.year'),
+      honors: t('credentials.education3.honors'),
     },
   ];
 
   const certifications = [
-    'American Board of Neurological Surgery',
-    'Fellow, American College of Surgeons (FACS)',
-    'Congress of Neurological Surgeons',
-    'American Association of Neurological Surgeons',
+    t('credentials.cert1'),
+    t('credentials.cert2'),
+    t('credentials.cert3'),
+    t('credentials.cert4'),
   ];
 
   const affiliations = [
     {
-      name: 'Manhattan Medical Center',
-      role: 'Chief of Neurosurgery',
+      name: t('credentials.affiliation1.name'),
+      role: t('credentials.affiliation1.role'),
       logo: Building2,
     },
     {
-      name: 'NYU Langone Health',
-      role: 'Clinical Professor',
+      name: t('credentials.affiliation2.name'),
+      role: t('credentials.affiliation2.role'),
       logo: GraduationCap,
     },
     {
-      name: 'Weill Cornell Medicine',
-      role: 'Consulting Surgeon',
+      name: t('credentials.affiliation3.name'),
+      role: t('credentials.affiliation3.role'),
       logo: Building2,
     },
   ];
 
   const publications = [
-    'Minimally Invasive Approaches to Deep-Seated Brain Tumors - Journal of Neurosurgery, 2022',
-    'Outcomes in Awake Craniotomy: A 10-Year Review - Neurosurgical Focus, 2021',
-    'Advanced Imaging in Skull Base Surgery - World Neurosurgery, 2020',
+    t('credentials.pub1'),
+    t('credentials.pub2'),
+    t('credentials.pub3'),
   ];
 
   return (
     <section id="credentials" className="py-24" style={{ backgroundColor: 'var(--color-neu-bg)' }}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
-        <div 
+        <div
           ref={headerRef}
           className={`text-center mb-16 transition-all duration-700 ${headerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
         >
           <div className="neu-flat inline-block px-4 py-2 mb-4">
             <span className="text-sm font-medium uppercase tracking-wider" style={{ color: 'var(--color-accent-primary)' }}>
-              Credentials & Expertise
+              {t('credentials.badge')}
             </span>
           </div>
           <h2
             className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
-            style={{ 
+            style={{
               fontFamily: "'Playfair Display', Georgia, serif",
               color: 'var(--color-text-primary)'
             }}
           >
-            World-Class <span className="text-gradient">Training</span> & Recognition
+            {t('credentials.title')} <span className="text-gradient">{t('credentials.titleHighlight')}</span> {t('credentials.title2')}
           </h2>
         </div>
 
-        <div 
+        <div
           ref={contentRef}
           className={`grid lg:grid-cols-2 gap-12 transition-all duration-700 ${contentVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
         >
@@ -93,7 +95,7 @@ const Credentials = () => {
                 <GraduationCap size={24} style={{ color: 'var(--color-accent-primary)' }} />
               </div>
               <h3 className="text-xl font-semibold" style={{ color: 'var(--color-text-primary)' }}>
-                Education & Training
+                {t('credentials.educationTitle')}
               </h3>
             </div>
 
@@ -134,7 +136,7 @@ const Credentials = () => {
                   <Award size={24} style={{ color: 'var(--color-accent-primary)' }} />
                 </div>
                 <h3 className="text-xl font-semibold" style={{ color: 'var(--color-text-primary)' }}>
-                  Board Certifications
+                  {t('credentials.certificationsTitle')}
                 </h3>
               </div>
 
@@ -162,7 +164,7 @@ const Credentials = () => {
                   <Building2 size={24} style={{ color: 'var(--color-accent-primary)' }} />
                 </div>
                 <h3 className="text-xl font-semibold" style={{ color: 'var(--color-text-primary)' }}>
-                  Hospital Affiliations
+                  {t('credentials.affiliationsTitle')}
                 </h3>
               </div>
 
@@ -188,7 +190,7 @@ const Credentials = () => {
         </div>
 
         {/* Publications */}
-        <div 
+        <div
           ref={pubRef}
           className={`mt-16 transition-all duration-700 ${pubVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
         >
@@ -197,14 +199,14 @@ const Credentials = () => {
               <BookOpen size={24} style={{ color: 'var(--color-accent-primary)' }} />
             </div>
             <h3 className="text-xl font-semibold" style={{ color: 'var(--color-text-primary)' }}>
-              Selected Publications
+              {t('credentials.publicationsTitle')}
             </h3>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
             {publications.map((pub, index) => (
-              <div 
-                key={pub} 
+              <div
+                key={pub}
                 className="neu-raised p-6 transition-all duration-500"
                 style={{ transitionDelay: pubVisible ? `${index * 100}ms` : '0ms' }}
               >

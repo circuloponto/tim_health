@@ -1,10 +1,12 @@
 import { useEffect, useState, useRef } from 'react';
 import { ArrowRight, Award, Clock, MapPin } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const Hero = () => {
   const [scrollY, setScrollY] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
   const sectionRef = useRef(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     setIsLoaded(true);
@@ -50,7 +52,7 @@ const Hero = () => {
               }}
             >
               <span className="text-sm font-medium" style={{ color: 'var(--color-accent-primary)' }}>
-                Board Certified Neurosurgeon
+                {t('hero.badge')}
               </span>
             </div>
 
@@ -61,9 +63,9 @@ const Hero = () => {
                 color: 'var(--color-text-primary)'
               }}
             >
-              <RevealText delay={100}>Precision in</RevealText>{' '}
-              <RevealText delay={200}><span className="text-gradient">Neurosurgery</span>,</RevealText>{' '}
-              <RevealText delay={300}>Excellence in Care</RevealText>
+              <RevealText delay={100}>{t('hero.title1')}</RevealText>{' '}
+              <RevealText delay={200}><span className="text-gradient">{t('hero.titleHighlight')}</span>,</RevealText>{' '}
+              <RevealText delay={300}>{t('hero.title2')}</RevealText>
             </h1>
 
             <p
@@ -75,17 +77,15 @@ const Hero = () => {
                 transitionDelay: '400ms'
               }}
             >
-              Dr. Tim Health brings over 20 years of expertise in advanced brain surgery 
-              to Manhattan. Combining cutting-edge techniques with compassionate patient care, 
-              delivering world-class neurosurgical outcomes.
+              {t('hero.description')}
             </p>
 
             {/* Stats */}
             <div className="grid grid-cols-3 gap-4 mb-10">
               {[
-                { number: '2,500+', label: 'Surgeries' },
-                { number: '20+', label: 'Years Experience' },
-                { number: '98%', label: 'Success Rate' },
+                { number: '2,500+', label: t('stats.surgeries') },
+                { number: '20+', label: t('stats.experience') },
+                { number: '98%', label: t('stats.successRate') },
               ].map((stat, index) => (
                 <div 
                   key={stat.label} 
@@ -122,7 +122,7 @@ const Hero = () => {
                 href="#contact"
                 className="neu-button neu-button-primary px-8 py-4 text-base font-medium inline-flex items-center gap-2 group"
               >
-                Schedule Consultation
+                {t('hero.cta')}
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </a>
               <a
@@ -130,7 +130,7 @@ const Hero = () => {
                 className="neu-button px-8 py-4 text-base font-medium"
                 style={{ color: 'var(--color-text-secondary)' }}
               >
-                Learn More
+                {t('hero.learnMore')}
               </a>
             </div>
 
@@ -145,15 +145,15 @@ const Hero = () => {
             >
               <div className="flex items-center gap-2" style={{ color: 'var(--color-text-secondary)' }}>
                 <MapPin size={18} style={{ color: 'var(--color-accent-primary)' }} />
-                <span className="text-sm">Manhattan, New York</span>
+                <span className="text-sm">{t('hero.location')}</span>
               </div>
               <div className="flex items-center gap-2" style={{ color: 'var(--color-text-secondary)' }}>
                 <Clock size={18} style={{ color: 'var(--color-accent-primary)' }} />
-                <span className="text-sm">Mon-Fri: 9AM - 5PM</span>
+                <span className="text-sm">{t('hero.hours')}</span>
               </div>
               <div className="flex items-center gap-2" style={{ color: 'var(--color-text-secondary)' }}>
                 <Award size={18} style={{ color: 'var(--color-accent-primary)' }} />
-                <span className="text-sm">Harvard Medical</span>
+                <span className="text-sm">{t('hero.education')}</span>
               </div>
             </div>
           </div>
